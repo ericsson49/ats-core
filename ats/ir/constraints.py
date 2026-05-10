@@ -1,4 +1,4 @@
-"""Constraint IR for Algebraic Transition Systems."""
+"""Constraint IR for Arithmetized Transition Systems."""
 
 from __future__ import annotations
 

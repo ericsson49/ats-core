@@ -1,4 +1,4 @@
-"""Generic Algebraic Transition System infrastructure.
+"""Generic Arithmetized Transition System infrastructure.
 
 This package is intended to host frontend-independent IR, analysis, and
 backend components for trace-based constraint systems.

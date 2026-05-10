@@ -1,4 +1,4 @@
-"""Core intermediate representations for Algebraic Transition Systems."""
+"""Core intermediate representations for Arithmetized Transition Systems."""
 
 from .constraints import Constraint, ConstraintDomain, LookupConstraint, PermutationConstraint, RowConstraint
 from .expr import Binding, Const, Expr, Let, Op, Shift, Var

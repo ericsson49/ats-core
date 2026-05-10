@@ -1,4 +1,4 @@
-"""Module-level IR for Algebraic Transition Systems."""
+"""Module-level IR for Arithmetized Transition Systems."""
 
 from __future__ import annotations
 

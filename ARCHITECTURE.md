@@ -1,7 +1,7 @@
 # ATS Architecture
 
 This project contains the frontend-independent core for reasoning about
-Algebraic Transition Systems. It is intentionally independent of Corset,
+Arithmetized Transition Systems. It is intentionally independent of Corset,
 go-corset, Linea module metadata, and repository-specific catalogs.
 
 ## Goals

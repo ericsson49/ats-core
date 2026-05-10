@@ -1,6 +1,6 @@
 # ATS
 
-Generic Algebraic Transition System tooling extracted from the Linea/Corset
+Generic Arithmetized Transition System tooling extracted from the Linea/Corset
 experiments.
 
 This project contains the frontend-independent core:

@@ -1,4 +1,4 @@
-"""Core expression IR for Algebraic Transition Systems."""
+"""Core expression IR for Arithmetized Transition Systems."""
 
 from __future__ import annotations
 

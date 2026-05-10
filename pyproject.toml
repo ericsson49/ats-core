@@ -1,7 +1,7 @@
 [project]
 name = "ats"
 version = "0.1.0"
-description = "Generic Algebraic Transition System IR, analysis, and Z3 backend."
+description = "Generic Arithmetized Transition System IR, analysis, and Z3 backend."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
