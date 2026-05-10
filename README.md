@@ -7,10 +7,8 @@ This project contains the frontend-independent core:
 
 - `ats.ir`: explicit module, column, constraint, and expression IR
 - `ats.scheme`: small total Scheme-like authoring layer for ATS expressions and modules
-- `ats.catalog`: generic module validation metadata
-- `ats.catalog_dsl`: YAML catalog loader with Scheme expression mixins
 - `ats.partition`: case-splitting formulas over equality atoms
-- `ats.analysis`: correctness, uniqueness, pattern recognition, test generation, and simplification helpers
+- `ats.analysis`: bounded model checking, induction, pattern recognition, and simplification helpers
 - `ats.backend`: Z3 lowering and Z3-based simplification
 
 It intentionally does not depend on Corset, go-corset, or Linea-specific

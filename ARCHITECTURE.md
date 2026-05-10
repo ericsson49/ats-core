@@ -30,15 +30,14 @@ This is the boundary that downstream frontends should target.
 
 ### Analysis
 
-`ats.analysis` contains reasoning over ATS modules and expressions:
+`ats.analysis` contains generic reasoning over ATS modules and expressions:
 
-- uniqueness checks
-- correctness checks against named specs
-- test generation
+- bounded model checking for row-level properties
+- forward and backward inductive proving for row-level properties
 - pattern recognition
 - cube-guided simplification support
 
-Analysis is centered on normalized and row-specialized IR. Module-level
+Generic analysis is centered on normalized and row-specialized IR. Module-level
 metadata can provide useful structure, but solver obligations should be derived
 from explicit ATS terms.
 
@@ -69,11 +68,6 @@ additional solver backends later, but the active pipeline is Z3-centric.
 These constructs elaborate away before analysis. Lower-level ATS IR therefore
 does not need user-defined functions or unbounded iteration.
 
-`ats.catalog_dsl` is a YAML metadata language with Scheme-expression mixins. It
-is generic: downstream projects can use it to describe implementations, frame
-shape, specs, lookup dependencies, constant tables, functional dependencies,
-and case splits.
-
 ## Downstream Frontends
 
 ATS does not parse Corset directly. A downstream project should own:
@@ -88,7 +82,7 @@ ATS does not parse Corset directly. A downstream project should own:
 For example, a Linea/Corset verification project can depend on this package,
 translate go-corset output into ATS modules, store cached `.ats.scm` or
 `.ats.json` files, and run catalog-based correctness, uniqueness, and test
-generation using `ats.analysis`.
+generation in its own frame-validation workflow.
 
 ## Current Pipeline
 

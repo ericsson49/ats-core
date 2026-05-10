@@ -7,74 +7,50 @@ Run from the repository root:
 
 from __future__ import annotations
 
-from ats.analysis import check_correctness, check_uniqueness, generate_tests
+from ats.analysis import bounded_model_check, prove_inductive
 from ats.scheme import parse_expr, parse_module
 
 
 MODULE_SOURCE = """
-(module increment
+(module counter
   (columns
-    (STAMP)
-    (CT)
-    (X (range 0 4))
-    (Y (range 1 5)))
-  (constraint increment-step
-    (= Y (+ X 1))))
+    (X (range 0 none)))
+  (constraint start-at-zero
+    (domain first_row)
+    (= X 0))
+  (constraint increment
+    (= (shift X 1) (+ X 1))))
 """
 
 
 def main() -> None:
     module = parse_module(MODULE_SOURCE)
-    spec = parse_expr("(= Y (+ X 1))")
+    property = parse_expr("(>= X 0)")
 
-    correctness = check_correctness(
+    bounded_results = bounded_model_check(
         module,
-        spec=spec,
-        frame_start=parse_expr("true"),
-        frame_stop=parse_expr("true"),
-        row_limit=1,
+        property,
+        max_rows=4,
         raise_on_counterexample=False,
-        verbose=False,
     )
-    counterexamples = [result for result in correctness if result.counterexample is not None]
+    counterexamples = [result for result in bounded_results if result.counterexample is not None]
     if counterexamples:
-        raise AssertionError("correctness counterexample found")
+        raise AssertionError("bounded counterexample found")
 
-    uniqueness = check_uniqueness(
+    proof = prove_inductive(
         module,
-        max_rows=1,
-        stamp_col="STAMP",
-        counter_col="CT",
-        input_cols=("X",),
-        output_cols=("Y",),
-        frame_start=parse_expr("true"),
-        frame_stop=parse_expr("true"),
+        property,
+        direction="forward",
         raise_on_counterexample=False,
-        verbose=False,
     )
-    counterexamples = [result for result in uniqueness if result.counterexample is not None]
-    if counterexamples:
-        raise AssertionError("uniqueness counterexample found")
-
-    traces = generate_tests(
-        module,
-        stamp_col="STAMP",
-        counter_col="CT",
-        max_rows=1,
-        frame_start=parse_expr("true"),
-        frame_stop=parse_expr("true"),
-        verbose=False,
-    )
+    if not proof.proved:
+        raise AssertionError("inductive proof failed")
 
     print(f"module: {module.name}")
-    print(f"correctness frames checked: {len(correctness)}")
-    print(f"uniqueness queries checked: {len(uniqueness)}")
-    print(f"generated traces: {len(traces)}")
-    if traces:
-        first_trace = dict(sorted(traces[0]))
-        print("first trace:")
-        for column, values in first_trace.items():
-            print(f"  {column}: {list(values)}")
+    print(f"bounded trace lengths checked: {len(bounded_results)}")
+    print(f"inductive proof direction: {proof.direction}")
+    print(f"inductive proof k: {proof.k}")
+    print(f"property proved: {proof.proved}")
 
 
 if __name__ == "__main__":
