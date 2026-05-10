@@ -20,6 +20,15 @@ should live in downstream projects.
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the intended layering. Generic
 research notes live under [docs/](docs/).
 
+## Examples
+
+Runnable examples live under [examples/](examples/). To run the basic
+end-to-end example:
+
+```bash
+uv run python examples/basic.py
+```
+
 ## Development
 
 ```bash
