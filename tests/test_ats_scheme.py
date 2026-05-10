@@ -26,6 +26,16 @@ def test_parse_expr_supports_let_if_and_shift():
     )
 
 
+def test_parse_expr_uses_parallel_let_bindings():
+    assert parse_expr("(let ((x 1) (y x)) (= y 1))") == Let(
+        (
+            Binding("x", Const(1)),
+            Binding("y", Var("x")),
+        ),
+        Op("eq!", (Var("y"), Const(1))),
+    )
+
+
 def test_parse_program_expands_constants_functions_and_finite_for():
     _, specs, _ = parse_program(
         """

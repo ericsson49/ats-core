@@ -217,14 +217,12 @@ def _elaborate_let(bindings_form: SExpr, body: SExpr, env: Env) -> Expr:
         raise ElaborationError("let bindings must be a list")
     bindings: list[Binding] = []
     body_bindings: dict[str, Expr] = {}
-    value_env = env
     for binding_form in bindings_form:
         match binding_form:
             case (str(name), value):
-                value_expr = elaborate_expr(value, value_env)
+                value_expr = elaborate_expr(value, env)
                 bindings.append(Binding(name, value_expr))
                 body_bindings[name] = Var(name)
-                value_env = value_env.with_binding(name, Var(name))
             case _:
                 raise ElaborationError(f"invalid let binding: {binding_form!r}")
     return Let(tuple(bindings), elaborate_expr(body, env.with_bindings(body_bindings)))
