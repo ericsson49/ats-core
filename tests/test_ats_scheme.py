@@ -1,5 +1,5 @@
 from ats.ir import AtsModule, Binding, Column, ColumnAnnotation, Const, ConstraintDomain, Let, Op, RangeConstraint, RowConstraint, Shift, Var
-from ats.scheme import module_to_scheme, parse_expr, parse_module, parse_program
+from ats.scheme import Env, module_to_scheme, parse_expr, parse_module, parse_program
 
 
 def test_parse_expr_maps_scheme_ops_to_ats_ops():
@@ -27,12 +27,14 @@ def test_parse_expr_supports_let_if_and_shift():
 
 
 def test_parse_expr_uses_parallel_let_bindings():
-    assert parse_expr("(let ((x 1) (y x)) (= y 1))") == Let(
+    env = Env.empty().with_constant("x", Const(9))
+
+    assert parse_expr("(let ((x 1) (y x)) (= y 9))", env) == Let(
         (
             Binding("x", Const(1)),
-            Binding("y", Var("x")),
+            Binding("y", Const(9)),
         ),
-        Op("eq!", (Var("y"), Const(1))),
+        Op("eq!", (Var("y"), Const(9))),
     )
 
 
